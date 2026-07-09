@@ -17,6 +17,47 @@
     img { border-radius: 50%; }
     ul { list-style: none; padding-left: 0; }
     ul li + li { margin-top: 0.5em; }
+
+    /* Research cards */
+    .research-grid {
+     display: grid;
+     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+     gap: 20px;
+     margin-top: 20px;
+    }
+
+    .research-card {
+     border: 1px solid #ddd;
+     border-radius: 10px;
+     padding: 20px;
+     background: white;
+     box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+     transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .research-card:hover {
+     transform: translateY(-3px);
+     box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+    }
+
+    .research-card h3 {
+     margin-top: 0;
+     color: #1f4e79;
+    }
+
+    .tags {
+     margin-top: 12px;
+    }
+
+    .tag {
+     display: inline-block;
+     background: #eef3f8;
+     color: #444;
+     padding: 4px 8px;
+     border-radius: 12px;
+     font-size: 0.85em;
+     margin-right: 5px;
+    }
   </style>
 </head>
 <body>
@@ -51,7 +92,7 @@
       <h2>Research</h2>
       <!-- Interests -->
 
-      My current research interests lie in the verification of computer systems. <br> <br>
+      My current research interests lie in the verification of computer systems. In particular, I am interested in distributed database systems and consistency models. Feel free to get in touch if our interests align. <br> <br>
 
 Previously, I investigated decision procedures for logics of arrays. In particular, my main research goal was to perform an in-depth analysis of specifications languages for programs manipulating unbounded data structures. Using results from classical model theory I described logical fragments with reasonable decision complexity and I investigated automated reasoning techniques such as combination of theories or interpolation which makes these fragments applicable in various software verification scenarios. In my work, I repeatedly found that supporting componentwise specifications is both a useful and relatively unexplored area of research. <br> <br>
  
@@ -61,13 +102,43 @@ Previously, I investigated decision procedures for logics of arrays. In particul
     <section id="publications">
       <h2>Publications</h2>
       <!-- DBLP list -->
-      You can find my research works on <a href="https://dblp.org/pid/257/8380.html">dblp</a> and/or <a href="https://orcid.org/0000-0002-0866-9257">orcid</a>.
+      You can find my research works on <a href="https://dblp.org/pid/257/8380.html">dblp</a> and/or <a href="https://orcid.org/0000-0002-0866-9257">orcid</a>. Here are the main works:
+
+	<div class="research-card">
+      <h3>Formal Proofs</h3>
+
+      <ol>
+        <li>Rodrigo Raya, Manuel Eberl: Gauss Sums and the Pólya-Vinogradov Inequality. Arch. Formal Proofs 2019 (2019)</li>
+
+        <li>Thomas C. Hales, Rodrigo Raya: Formal Proof of the Group Law for Edwards Elliptic Curves. IJCAR (2) 2020: 254-269</li>
+
+        <li>Rodrigo Raya: Group Law of Edwards Elliptic Curves. Arch. Formal Proofs 2023 (2023)</li>
+      </ol>
+
+      <h3>Decision Procedures</h3>
+
+      <ol>
+        <li>Rodrigo Raya, Viktor Kunčak: On algebraic array theories. J. Log. Algebraic Methods Program. 136: 100906 (2024)</li>
+
+        <li>Rodrigo Raya, Viktor Kunčak:
+Succinct ordering and aggregation constraints in algebraic array theories. J. Log. Algebraic Methods Program. 140: 100978 (2024)</li>
+
+        <li>Rodrigo Raya, Christophe Ringeissen:
+Modular derivation of decision procedures for extensions of the algebraic theory of arrays. J. Log. Algebraic Methods Program. 151: 101132 (2026)</li>
+
+        <li>Rodrigo Raya, Jad Hamza, Viktor Kunčak:
+Convex and Reverse Convex Prequadratics Constraints for Decidable Logics of Relations with Cardinalities. ACM Transactions on Computational Logic. (2026)</li>
+      </ol>
+
+      Papers 1,2 and 4 form the kernel of my PhD thesis.
+    </div>
+
     </section>
 
     <section id="contact">
       <h2>Contact</h2>
       <!-- Email -->
-      You may contact me at rodrigo.raya at t-online dot de.
+      You may contact me at rodrigo.raya at upm dot es.
     </section>
   </main>
 </body>

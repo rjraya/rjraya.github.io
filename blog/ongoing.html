@@ -81,26 +81,23 @@
 
   <main>
 
-<p>I have recently managed to find some time to use some of my studies in the area of verification. When I was a student, my complexity theory professor would motivate his field using the following vignette of Garey and Johnson's famous book on NP-complete problems:
+<p>The limitations of symbolic methods in proving theorems have been painfully clear ever since I started proving theorems with computers back in 2016. Pablo Picasso's quote "It took me four years to paint like Raphael, but a lifetime to paint like a child" often came to mind. The obvious paradox is that computer methods struggle where humans do not. The current climate is an exciting time for automated theorem proving, one could say, a time of revolution.
 
-<img src="garey.png" alt="" width="600">
+<p>I read a researcher whose opinion I respect in Lean's zulip propose that the verification community should abstain from verifying proofs of outstanding conjecutres straight away, in the interest of science. She did not elaborate more. Upon reflecting on it, I realised that the problem is the involved companies are not disclosing the methods by which they are obtaining their results, leading to a time of obscurantism. In these notes, I want to survey the situation with regard to the connection between the neural models and the proof assistants. 
 
-<p>There exists a not so well-known equivalent for program verification found in an article by Robert Floyd on what I presume is the CMU's computer science department magazine:
-
-<img src="floyd.png" alt="" width="600">
-
-<p>This vignette summarises pretty well the question the field tries to answer: how can we check that a system meets its intended behaviour? One possibility is to do it formally by using a computer to certify the correctness of the system's design. Many famous computer scientists have contributed decisively to this field. The aforementioned Floyd, the late Anthony Hoare,... In my work, I found specially helpful to work with the abstract notion of a system, which was apparently first proposed by Robert Keller and might have been popularised by the work on temporal logic by Amir Pnueli and others. The advantage of this approach is that it abstracts away the complexities of programming language semantics. Together with a general proving engine (a.k.a. proof assistant) this sets up a beginner on track to explore system's verification. Our beginner then needs to find examples of verified systems. Here is the transition diagram I used to model a well-known mutual exclusion algorithm:
+<p>A first work in this open spirit is LeanDojo (see [1]). At a high-level, the connection between a neural model and a proof assistant could be achieved implementing the pipeline
 
 <p>
-<img src="lambda.png" alt="" width="600">
+<img src="leandojo.png" alt="" width="600">
 </p>
 
-<p>and then expanding the lambda node:
+<p>In this pipeline, the input is a proof state and the output is a tactic to apply. The tactic is applied to the state in order to produce a new state. Many details need to be filled in. 
 
-<img src="full.png" alt="" width="600">
+<img src="architecture.png" alt="" width="600">
 
-<p>Some weeks of hacking in your favourite proof assistant are enough to verify the mutual exclusion property in this design. A remaining question is what is the role that satisfiability modulo theory solvers could play in this proof. At this point, most of the proof uses general theorem proving tactics rather than decision procedures. Finding a way of using decision procedures in this setting would be an interesting research direction.
+<p>These details concern the subtelities of training a model with theorem proving data, the need to incorporate retrieval augmented generation to handle premises that were not seen during training and the development of an API that performs the interaction with the prover during the actual proving process. 
 
+<p> [1]: https://www.youtube.com/watch?v=u-pkmdkQoMU
 
   </main>
 

@@ -4,6 +4,20 @@
   <meta charset="utf-8">
   <title>Writeup - Rodrigo Raya</title>
 
+
+  <script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    }
+  };
+  </script>
+
+  <script defer
+    src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js">
+  </script>
+
   <style>
     body {
       font-family: sans-serif;
@@ -81,11 +95,14 @@
 
   <main>
 
-<p>Continuing with the previous post, we see that neural tactic prediction is most likely feasible. Yet this does not explain the current progresses in proving open <mathematical conjectures. Moreover, the proof of these conjectures is formalised in dependent type theory, which used to be a tiresome task. It would seem thus that there are a number of setup parameters that need to be scientifically clarified from the perspective of automated reasoning.The first obstacle to do so is the lack of peer-reviewed material documenting such set up.
+<p>Continuing with the previous post, we see that neural tactic prediction is most likely feasible. Yet this does not explain the current progresses in proving open mathematical conjectures. Moreover, the proof of these conjectures is formalised in dependent type theory, which used to be a tiresome task. It would seem thus that there are a number of setup parameters that need to be scientifically clarified from the perspective of automated reasoning.The first obstacle to do so is the lack of peer-reviewed material documenting such set up.
 
-<p> It would seem that a given strategy to prove the wanted conjecture is necessary for the setup. Colleagues at my department recently shared this link [1] pointing to an effort to prove the P versus NP conjecture. There you can see that the organisers collect a number of "agents" to work on different work packages including "geometric complexity theory", "proof complexity", "cicuit lower bounds via algorithms", "meta-complexity" and "P = NP algorithm search". I pressume that each of these work packages contains a known methods towards the resolution of the problem. How the exploration of each of these theories is carried out is a matter of  investigation. 
+<p> It would seem that a given strategy to prove the wanted conjecture is necessary for the setup. Colleagues at my department recently shared this link [1] pointing to an effort to prove the P versus NP conjecture. There you can see that the organisers collect a number of "agents" to work on different work packages including "geometric complexity theory", "proof complexity", "cicuit lower bounds via algorithms", "meta-complexity" and "P = NP algorithm search". I pressume that each of these work packages contains a known methods towards the resolution of the problem. How the exploration of each of these theories is carried out is a matter of  investigation. As far as I can tell these people are not behind the proofs of the recent mathematical conjectures. But the latter have produced some documents related to these proofs [2].
 
-<p> As far as I can tell these people are not behind the proofs of the recent mathematical conjectures. But the latter have produced some documents related to these proofs [2].
+<p><strong>A conjecture on the implementation of neural theory explorers</strong></p>
+
+<p> Here is a naive conjecture on how these models may be exploring huge mathematical theories. At its core, these neural models when input a word $x \in \Sigma^*$ they output some text $f(x) \in \Sigma^*$. Suppose I have "requested" the model to output dependent type theory proofs of its natural language arguments. I can request that these proofs are marked using some special quotations. Then a small program can extract these proofs from $f(x)$, run Lean on them and gather Lean's feedback which can then be fed back to $f$, which can then continue the argument.  
+
 
 <p> [1]: https://pequalnp.com/pnp
 <p> [2]: https://www.anthropic.com/research/riemann-zeta?trk=public_post_comment-text&utm_source=chatgpt.com

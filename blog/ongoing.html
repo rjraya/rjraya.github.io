@@ -4,6 +4,20 @@
   <meta charset="utf-8">
   <title>Writeup - Rodrigo Raya</title>
 
+
+  <script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    }
+  };
+  </script>
+
+  <script defer
+    src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js">
+  </script>
+
   <style>
     body {
       font-family: sans-serif;
@@ -81,32 +95,17 @@
 
   <main>
 
-<p>The limitations of symbolic methods in proving theorems have been painfully clear ever since I started proving theorems with computers back in 2016. Pablo Picasso's quote "It took me four years to paint like Raphael, but a lifetime to paint like a child" often came to mind. The obvious paradox is that computer methods struggle where humans do not. The current climate is an exciting time for automated theorem proving, one could say, a time of revolution.
+<p>Continuing with the previous post, we see that neural tactic prediction is most likely feasible. Yet this does not explain the current progresses in proving open mathematical conjectures. Moreover, the proof of these conjectures is formalised in dependent type theory, which used to be a tiresome task. It would seem thus that there are a number of setup parameters that need to be scientifically clarified from the perspective of automated reasoning.The first obstacle to do so is the lack of peer-reviewed material documenting such set up.
 
-<p>I read a researcher whose opinion I respect in Lean's zulip propose that the verification community should abstain from verifying proofs of outstanding conjecutres straight away, in the interest of science. She did not elaborate more. Upon reflecting on it, I realised that the problem is the involved companies are not disclosing the methods by which they are obtaining their results, leading to a time of obscurantism. In these notes, I want to survey the situation with regard to the connection between the neural models and the proof assistants. 
+<p> It would seem that a given strategy to prove the wanted conjecture is necessary for the setup. Colleagues at my department recently shared this link [1] pointing to an effort to prove the P versus NP conjecture. There you can see that the organisers collect a number of "agents" to work on different work packages including "geometric complexity theory", "proof complexity", "cicuit lower bounds via algorithms", "meta-complexity" and "P = NP algorithm search". I pressume that each of these work packages contains a known methods towards the resolution of the problem. How the exploration of each of these theories is carried out is a matter of  investigation. As far as I can tell these people are not behind the proofs of the recent mathematical conjectures. But the latter have produced some documents related to these proofs [2].
 
-<p>A first work in this open spirit is LeanDojo (see [1]). At a high-level, the connection between a neural model and a proof assistant could be achieved implementing the pipeline
+<p><strong>A conjecture on the implementation of neural theory explorers</strong></p>
 
-<p>
-<img src="leandojo.png" alt="" width="600">
-</p>
+<p> Here is a naive conjecture on how these models may be exploring huge mathematical theories. At its core, these neural models when input a word $x \in \Sigma^*$ they output some text $f(x) \in \Sigma^*$. Suppose I have "requested" the model to output dependent type theory proofs of its natural language arguments. I can request that these proofs are marked using some special quotations. Then a small program can extract these proofs from $f(x)$, run Lean on them and gather Lean's feedback which can then be fed back to $f$, which can then continue the argument.  
 
-<p>In this pipeline, the input is a proof state and the output is a tactic to apply. The tactic is applied to the state in order to produce a new state. Many details need to be filled in. 
 
-<img src="architecture.png" alt="" width="600">
-
-<p>These details concern the subtelities of training a model with theorem proving data, the need to incorporate retrieval augmented generation to handle premises that were not seen during training and the development of an API that performs the interaction with the prover during the actual proving process. 
-
-<p><strong>Some reflections</strong></p>
-
-<p> A natural concern is what happens if a tactic fails to apply to the current proof state. This problem is mitigated by producing several candidate tactics instead of a single one. 
-
-<p> Perhaps work like LeanDojo is good to celebrate Robin Milner's "The use of machines to assist in rigorous proof" or its commentary by Michael Gordon. This would help in recognising how much that work has influenced automated reasoning which was then dominated by automated theorem provers. 
-
-<p> I tried LeanCopilot's "suggest_tactic" command while trying to port the proof of correcteness of a distributed protocol. Some easy proofs were produced by the engine but it would struggle in producing more involved (inductive) arguments. In spite of this, I suspect retrieval augmented generation may become more helpful as I port more and more material to Lean, since many proofs follow familiar patterns. 
-
-<p> [1]: https://www.youtube.com/watch?v=u-pkmdkQoMU
-<p> [2]: Lean Copilot: Large Language Models as Copilots  for Theorem Proving in Lean
+<p> [1]: https://pequalnp.com/pnp
+<p> [2]: https://www.anthropic.com/research/riemann-zeta?trk=public_post_comment-text&utm_source=chatgpt.com
 
   </main>
 

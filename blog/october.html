@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Writeup - Rodrigo Raya</title>
+
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      width: 200px;
+      background: #f7f7f7;
+      padding: 20px;
+      border-right: 1px solid #ddd;
+      height: 100vh;
+      box-sizing: border-box;
+    }
+
+    nav a {
+      display: block;
+      margin: 10px 0;
+      color: #333;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: #1f4e79;
+    }
+
+    main {
+      flex: 1;
+      padding: 40px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      margin-top: 2em;
+    }
+
+    .date {
+      color: #777;
+      font-size: 0.9em;
+      margin-bottom: 40px;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    a {
+      color: #1f4e79;
+    }
+
+    .back {
+      margin-bottom: 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#research">Research</a>
+    <a href="../index.html#publications">Publications</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+
+  <main>
+
+<p>I have recently managed to find some time to use some of my studies in the area of verification. When I was a student, my complexity theory professor would motivate his field using the following vignette of Garey and Johnson's famous book on NP-complete problems:
+
+<img src="garey.png" alt="" width="600">
+
+<p>There exists a not so well-known equivalent for program verification found in an article by Robert Floyd on what I presume is the CMU's computer science department magazine:
+
+<img src="floyd.png" alt="" width="600">
+
+<p>This vignette summarises pretty well the question the field tries to answer: how can we check that a system meets its intended behaviour? One possibility is to do it formally by using a computer to certify the correctness of the system's design. Many famous computer scientists have contributed decisively to this field. The aforementioned Floyd, the late Anthony Hoare,... In my work, I found specially helpful to work with the abstract notion of a system, which was apparently first proposed by Robert Keller and might have been popularised by the work on temporal logic by Amir Pnueli and others. The advantage of this approach is that it abstracts away the complexities of programming language semantics. Together with a general proving engine (a.k.a. proof assistant) this sets up a beginner on track to explore system's verification. Our beginner then needs to find examples of verified systems. Here is the transition diagram I used to model a well-known mutual exclusion algorithm:
+
+<p>
+<img src="lambda.png" alt="" width="600">
+</p>
+
+<p>and then expanding the lambda node:
+
+<img src="full.png" alt="" width="600">
+
+<p>Some weeks of hacking in your favourite proof assistant are enough to verify the mutual exclusion property in this design. A remaining question is what is the role that satisfiability modulo theory solvers could play in this proof. At this point, most of the proof uses general theorem proving tactics rather than decision procedures. Finding a way of using decision procedures in this setting would be an interesting research direction.
+
+
+  </main>
+
+</body>
+</html>
